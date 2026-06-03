@@ -79,6 +79,18 @@ npx playwright test
 npx playwright show-report
 ```
 
+### Generate Allure report
+```bash
+npx playwright test
+npx allure generate allure-results --clean -o allure-report
+npx allure open allure-report
+```
+
+### Serve Allure report directly
+```bash
+npx allure serve allure-results
+```
+
 ## 📚 Test Examples
 
 ### Basic Test (PW001)
@@ -104,7 +116,7 @@ The `playwright.config.ts` file contains:
 - **Test directory**: `./tests`
 - **Parallel execution**: Enabled by default
 - **Retries**: Only on CI environment
-- **Reporter**: HTML report with screenshots and traces
+- **Reporter**: HTML and Allure reporters with screenshots and traces
 - **Trace**: Collected on first retry for debugging
 
 ## 🎓 Learning Topics
@@ -135,8 +147,10 @@ This project covers:
 
 ## 📦 Dependencies
 
-- `@playwright/test@^1.59.1` - Playwright testing framework
+- `@playwright/test@^1.60.0` - Playwright testing framework
 - `@types/node@^25.6.0` - TypeScript types for Node.js
+- `allure-playwright@^3.9.0` - Allure reporter integration for Playwright
+- `allure-commandline@^2.41.0` - CLI tools for generating and viewing Allure reports
 
 ## 👤 Author
 
